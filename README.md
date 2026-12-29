@@ -3,6 +3,23 @@
 Comparaison de systèmes RAG et d'agents pour rechercher des informations
 dans un corpus de documents et répondre à des questions.
 
+## Systèmes comparés
+
+Le même LLM est utilisé partout.
+
+| Système | Fonctionnement |
+|---|---|
+| Sans document | Le LLM répond de mémoire, sert de référence |
+| RAG | Une seule recherche vectorielle, puis réponse |
+| GraphRAG sans LLM | Graphe construit à partir des titres et des entités communes aux passages |
+| GraphRAG avec LLM | Graphe d'entités et de relations extrait par un LLM |
+| Agent lexical | Plusieurs recherches par mots-clés (BM25) |
+| Agent vectoriel | Plusieurs recherches vectorielles |
+
+GraphRAG avec LLM est testé sur le corpus de 10 000 passages uniquement, car
+le LLM doit lire chaque passage pour construire le graphe. La comparaison avec
+la version sans LLM montre si ce coût de préparation est justifié.
+
 ## Cas étudiés
 
 Cas de base : 2 documents à croiser, 100 000 passages, texte organisé.
@@ -20,6 +37,7 @@ On fait varier un seul axe à la fois :
 Pour chaque cas étudié :
 
 - **Coût** : tokens, appels au LLM et temps de calcul par question
+- **Préparation** : temps et tokens nécessaires pour indexer le corpus
 - **Vitesse** : latence médiane et p95
 - **Qualité de la récupération** : part des bons documents retrouvés
 - **Qualité de la génération** : exactitude par rapport à la réponse attendue
